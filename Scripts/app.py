@@ -25,9 +25,13 @@ from recommendation import price_trend, buying_recommendation
 from risk_engine import calculate_market_risk
 from forecast_engine import generate_forecast
 from dashboard import export_excel_report
+from auth import require_login
 
 
 st.set_page_config(page_title="CPIS Dashboard", layout="wide")
+
+# Fail closed before rendering any dashboard content or accepting uploads.
+require_login()
 
 st.title("Cassia Price Forecast & Procurement Intelligence System")
 
@@ -72,7 +76,7 @@ def format_table_numbers(data):
 # =========================
 # Load Data
 # =========================
-st.caption("Private Web Edition • v2.0 migration preview")
+st.caption("Private Web Edition • v2.1 secure login")
 st.sidebar.header("Data source")
 source = st.sidebar.radio("Choose data", ["Upload workbook", "Synthetic demo"])
 if source == "Synthetic demo":
